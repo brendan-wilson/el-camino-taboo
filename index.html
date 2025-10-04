@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>El Camino • Don’t Be A Dick</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="El Camino • Don’t Be A Dick" />
+  <meta property="og:description" content="Tap the hat. Learn the code. Don’t be a dick." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #aaa;
+      --card: #0a0a0a;
+      --bd: #222;
+      --accent: #e5e5e5;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .wrap {
+      width: min(720px, 92vw);
+      padding: 28px 20px 100px; /* bottom room for CTA */
+      display: grid;
+      gap: 18px;
+      text-align: center;
+      position: relative;
+    }
+    .brand { letter-spacing: 0.08em; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+    .logo { width: 80px; height: auto; opacity: 0.9; margin-bottom: 4px; }
+    .slogan { font-weight: 800; font-size: clamp(16px, 3.5vw, 18px); letter-spacing: 0.05em; color: var(--fg); text-transform: uppercase; }
+
+    .card {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      border-radius: 14px;
+      padding: clamp(18px, 5vw, 34px);
+      box-shadow: 0 0 0 1px #0f0f0f inset;
+      text-align: left;
+      cursor: pointer; /* tap target */
+    }
+    .roast {
+      font-size: clamp(22px, 6.5vw, 40px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px 0; /* breathing room before footer-in-card */
+      word-break: break-word;
+      text-align: left;
+    }
+    .roast-line { display: block; }
+    .roast-tag  {
+      display: block;
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 1em;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Footer line now inside the card */
+    .card-footer {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Hint now outside the card */
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Bottom CTA */
+    .pitch-cta {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(720px, 92vw);
+      display: grid;
+      place-items: center;
+      z-index: 1000;
+    }
+    .pitch-btn {
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid var(--bd);
+      background: #101010;
+      color: var(--fg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 2000;
+      opacity: 0; pointer-events: none; transition: opacity .18s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: min(640px, 92vw);
+      background: #0a0a0a; color: var(--fg);
+      border: 1px solid var(--bd); border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      padding: 18px; text-align: left; position: relative;
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .modal-title { font-weight: 800; font-size: 18px; letter-spacing: 0.01em; }
+    .modal-close {
+      appearance: none; border: 1px solid var(--bd); background: #101010; color: var(--fg);
+      width: 36px; height: 36px; border-radius: 10px; font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    .modal-section { margin: 12px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .price-card { border: 1px solid var(--bd); background: #0e0e0e; border-radius: 12px; padding: 12px; }
+    .price-card h4 { margin: 0 0 6px 0; font-size: 16px; }
+    .price-line { display: flex; justify-content: space-between; margin: 4px 0; font-size: 14px; }
+    .total { border-top: 1px solid #1a1a1a; margin-top: 8px; padding-top: 8px; font-weight: 800; }
+    .fine { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">
+      <img src="elcamino-logo.png" alt="El Camino Logo" class="logo">
+    </div>
+    <div class="slogan">El Camino</div>
+
+    <section id="card" class="card" role="button" tabindex="0" aria-label="Tap for another taboo">
+      <h1 id="roast" class="roast" aria-live="polite" aria-atomic="true">Loading...</h1>
+      <div class="card-footer">Eat well. Tip well. Don't be a dick.</div>
+    </section>
+
+    <div class="hint">Tap again for another taboo.</div>
+  </main>
+
+  <!-- Bottom CTA -->
+  <div class="pitch-cta">
+    <button id="openPitch" class="pitch-btn" type="button">Pitch details • contact + pricing</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="pitchModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <div class="modal-title">Hat pitch details</div>
+        <button class="modal-close" id="closePitch" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <div style="font-weight:700; font-size:15px;" id="pitchName">Brendan Wilson</div>
+        <div class="muted" id="pitchContact">+1 (000) 000-0000 • name@example.com</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="muted">Black hat, white branding, NFC chip behind Logo. Pricing in CA$.</div>
+        <div class="price-grid" aria-live="polite" aria-atomic="true">
+          <div class="price-card">
+            <h4>36 hats</h4>
+            <div class="price-line"><span>Unit</span><span id="p36Unit">CA$—</span></div>
+            <div class="price-line"><span>NFC per hat</span><span id="p36Nfc">CA$—</span></div>
+            <div class="price-line total"><span>Total</span><span id="p36Total">CA$—</span></div>
+            <div class="fine" id="p36Notes">Includes basic embroidery and NFC (NTAG213). 2 to 3 week turnaround.</div>
+          </div>
+          <div class="price-card">
+            <h4>72 hats</h4>
+            <div class="price-line"><span>Unit</span><span id="p72Unit">CA$—</span></div>
+            <div class="price-line"><span>NFC per hat</span><span id="p72Nfc">CA$—</span></div>
+            <div class="price-line total"><span>Total</span><span id="p72Total">CA$—</span></div>
+            <div class="fine" id="p72Notes">Includes basic embroidery and NFC (NTAG213). 2 to 3 week turnaround.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="muted">Add-ons available: underbrim text, side patch, woven label, custom playlist or “secret menu” landing page. If you can dream it we can build it.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Pitch / pricing config ---
+    const PITCH = {
+      name: "Brendan Wilson",
+      phone: "+1 (613) 864-3307",
+      email: "brendanwilson307@gmail.com",
+      currency: "CA$",
+      nfcPerHat36: 0,
+      nfcPerHat72: 0,
+      unit36: 28.00,
+      unit72: 25.00,
+      notes36: "Includes basic embroidery and NFC (NTAG213). 2 to 3 week turnaround.",
+      notes72: "Includes basic embroidery and NFC (NTAG213). 2 to 3 week turnaround."
+    };
+
+    const ROASTS_PUBLIC = [
+      "Snapping at your waiter is lame. Don't be a dick.",
+      "Talking on speaker at the table. Don't be a dick.",
+      "Waving your card to rush the bill. Don't be a dick.",
+      "Stacking plates wrong and calling it helping. Don't be a dick.",
+      "Leaving exact change in nickels. Don't be a dick.",
+      "Taking the last chip, leaving crumbs. Don't be a dick.",
+      "Bringing outside hot sauce. Don't be a dick.",
+      "Ordering extra hot, then complaining it's spicy. Don't be a dick.",
+      "Camping at a table after you pay. Don't be a dick.",
+      "Double dipping the salsa. Don't be a dick.",
+      "Whistling to get attention. Don't be a dick.",
+      "Asking if water is gluten free. Don't be a dick.",
+      "FaceTiming mid meal. Don't be a dick.",
+      "Treating tips like a mystery. Don't be a dick."
+    ];
+
+    // DOM
+    const $roast = document.getElementById("roast");
+    const $card  = document.getElementById("card");
+    const $modal = document.getElementById("pitchModal");
+    const $openPitch = document.getElementById("openPitch");
+    const $closePitch = document.getElementById("closePitch");
+
+    // Pitch DOM
+    const $pitchName = document.getElementById("pitchName");
+    const $pitchContact = document.getElementById("pitchContact");
+    const $p36Unit = document.getElementById("p36Unit");
+    const $p36Nfc = document.getElementById("p36Nfc");
+    const $p36Total = document.getElementById("p36Total");
+    const $p72Unit = document.getElementById("p72Unit");
+    const $p72Nfc = document.getElementById("p72Nfc");
+    const $p72Total = document.getElementById("p72Total");
+    const $p36Notes = document.getElementById("p36Notes");
+    const $p72Notes = document.getElementById("p72Notes");
+
+    // Roast utils
+    let lastIndex = -1;
+    function pickRoast() {
+      let idx = Math.floor(Math.random() * ROASTS_PUBLIC.length);
+      if (idx === lastIndex) idx = (idx + 1) % ROASTS_PUBLIC.length;
+      lastIndex = idx;
+      return ROASTS_PUBLIC[idx];
+    }
+    function setRoast(text) {
+      const parts = text.split(/Don't be a dick\.?/i);
+      const setup = (parts[0] || "").trim().replace(/\.*$/, '...'); // ensure trailing ellipsis
+      const tag = "Don't be a dick.";
+      $roast.innerHTML = `<span class="roast-line">${setup}</span><span class="roast-tag">${tag}</span>`;
+    }
+    function newRoast() { setRoast(pickRoast()); }
+
+    // Modal logic
+    function fmt(n){ return PITCH.currency + Number(n).toFixed(2); }
+    function refreshPitch() {
+      $pitchName.textContent = PITCH.name;
+      $pitchContact.textContent = `${PITCH.phone} • ${PITCH.email}`;
+
+      const unit36 = Number(PITCH.unit36||0), nfc36 = Number(PITCH.nfcPerHat36||0);
+      const unit72 = Number(PITCH.unit72||0), nfc72 = Number(PITCH.nfcPerHat72||0);
+
+      $p36Unit.textContent  = `${fmt(unit36)} + NFC ${fmt(nfc36)}`;
+      $p36Nfc.textContent   = fmt(nfc36);
+      $p36Total.textContent = fmt((unit36+nfc36)*36);
+      $p36Notes.textContent = PITCH.notes36||"";
+
+      $p72Unit.textContent  = `${fmt(unit72)} + NFC ${fmt(nfc72)}`;
+      $p72Nfc.textContent   = fmt(nfc72);
+      $p72Total.textContent = fmt((unit72+nfc72)*72);
+      $p72Notes.textContent = PITCH.notes72||"";
+    }
+    function openModal(){ refreshPitch(); $modal.classList.add("open"); $modal.setAttribute("aria-hidden","false"); }
+    function closeModal(){ $modal.classList.remove("open"); $modal.setAttribute("aria-hidden","true"); }
+
+    // Bindings
+    $card.addEventListener("click", newRoast);
+    $card.addEventListener("keydown", (e)=>{ if (e.code==="Space"||e.key===" ") { e.preventDefault(); newRoast(); }});
+
+    $openPitch.addEventListener("click", openModal);
+    $closePitch.addEventListener("click", closeModal);
+    $modal.addEventListener("click", (e)=>{ if (e.target === $modal) closeModal(); });
+    document.addEventListener("keydown", (e)=>{ if (e.key === "Escape") closeModal(); });
+
+    // First load
+    newRoast();
+  </script>
+</body>
+</html>
+
